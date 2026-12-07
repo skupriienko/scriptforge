@@ -43,8 +43,9 @@ pypod-scriptforge-autopilot = "pypod_scriptforge_autopilot.cli:main"
 pypod-scriptforge-autopilot-mcp = "pypod_scriptforge_autopilot.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/pypod-scriptforge-autopilot"
-Repository = "https://github.com/skupriienko/pypod-scriptforge-autopilot.git"
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/pypod-scriptforge-autopilot"
+Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
 Issues = "https://github.com/skupriienko/pypod-scriptforge-autopilot/issues"
 
 [tool.setuptools.packages.find]

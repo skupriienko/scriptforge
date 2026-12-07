@@ -1,23 +1,67 @@
-# pypod-scriptforge-autopilot
+# PyPod ScriptForge Autopilot
 
-Zero-dependency **BWI DevTools Suite** (Open-Core Apache-2.0) unifying three pillars:
+Python DevTools suite: PyPod environment & manifest security auditor, ScriptForge micro-CLI scaffold & gate, and launch pack compiler.
 
-1. **PyPod Guardian**: Deterministic Python/Rust dev-environment & reproducible manifest security auditor (`pyproject.toml` PEP 639 + dependency pinning, `Cargo.toml` lockfile/`unsafe` checks, `.env` secret-leakage scan).
-2. **ScriptForge AI**: Micro-CLI scaffold & package quality gate (generates zero-dependency CLI + `pyproject.toml` + `tests/` skeletons and verifies entrypoints, `py.typed`, `SKILL.md < 4KB`, `0 shell=`, `0` hardcoded home paths).
-3. **AI-Marketing Autopilot**: Deterministic `README.md` + Python `ast` launch pack compiler (extracts public functions/classes/CLI subcommands and compiles Release Notes, Show HN post, Dev.to article outline, and X/LinkedIn announcement).
+[![CI](https://github.com/skupriienko/pypod-scriptforge-autopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/pypod-scriptforge-autopilot/actions/workflows/ci.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg)](pyproject.toml) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg)](https://modelcontextprotocol.io/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
-## Usage
+## Why It Exists & First-Principles Architecture
 
-Requires Python `>= 3.11` with zero third-party runtime dependencies.
+Shipping small Python utilities repeatedly hits the same friction: insecure manifest defaults, inconsistent CLI ergonomics, and stale launch documentation. `pypod-scriptforge-autopilot` audits Python environments and `pyproject.toml` manifests, scaffolds and quality-gates zero-dependency micro-CLIs, and compiles AST-verified launch packs.
+
+| Module | Responsibility |
+| :--- | :--- |
+| `engine.py` | PyPod environment auditor, ScriptForge CLI quality gate & scaffolder, and launch pack compiler |
+| `models.py` | Typed models (`AuditReport`, `AuditFinding`, `LaunchPack`, `Severity`) |
+| `cli.py` | CLI with `audit-env`, `gate-cli`, `scaffold`, `compile-launch`, and `healthcheck` subcommands |
+| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`2026-07-28`) |
+| `license_guard.py` | Open-core license guard |
+
+## Installation
 
 ```bash
-pypod-scriptforge-autopilot audit-env . --json
-pypod-scriptforge-autopilot gate-cli . --json
-pypod-scriptforge-autopilot compile-launch . --json
-pypod-scriptforge-autopilot-mcp
+pip install "git+https://github.com/skupriienko/pypod-scriptforge-autopilot.git"
 ```
 
-## Licensing
+## CLI Quickstart
 
-- **Core**: Apache License, Version 2.0 ([LICENSE](LICENSE)).
-- **Enterprise / Commercial**: Common Paper SLA v1.0 ([LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)).
+```bash
+python -m pypod_scriptforge_autopilot.cli audit-env . --json
+python -m pypod_scriptforge_autopilot.cli gate-cli src/my_tool/cli.py --json
+python -m pypod_scriptforge_autopilot.cli compile-launch . --json
+python -m pypod_scriptforge_autopilot.cli healthcheck --json
+```
+
+## Python API Quickstart
+
+```python
+from pypod_scriptforge_autopilot import (
+    audit_pypod_environment,
+    gate_micro_cli,
+    compile_launch_pack,
+)
+
+report = audit_pypod_environment(".")
+pack = compile_launch_pack(".")
+```
+
+## MCP Server Configuration
+
+`pypod-scriptforge-autopilot` ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing: `pypod_audit_environment`, `scriptforge_gate_cli`, `scriptforge_scaffold_cli`, `autopilot_compile_launch`.
+
+```json
+{
+  "mcpServers": {
+    "pypod-scriptforge-autopilot": {
+      "command": "pypod-scriptforge-autopilot-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+## License
+
+Licensed under **Apache-2.0** (see [LICENSE](LICENSE)).
+
+- **Community Seed Tier:** Free for individuals, open-source projects, and organizations with `<200 employees` and `<$10M` annual revenue.
+- **Commercial & Enterprise SLA:** Organizations exceeding those thresholds or requiring priority support, custom integrations, or compliance SLAs should review [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md).
