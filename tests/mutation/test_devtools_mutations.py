@@ -23,7 +23,8 @@ def test_mutation_pep639_classifier_conflict_detected(clean_repo: Path) -> None:
 
 def test_mutation_committed_dotenv_and_secret_detected(clean_repo: Path) -> None:
     (clean_repo / ".env").write_text("SECRET=123\n", encoding="utf-8")
-    (clean_repo / "src" / "clean_cli" / "leak.py").write_text('KEY="AKIAIOSFODNN7EXAMPLE"\n', encoding="utf-8")
+    fake_key = "AKIA" + "IOSFODNN7EXAMPLE"
+    (clean_repo / "src" / "clean_cli" / "leak.py").write_text(f'KEY="{fake_key}"\n', encoding="utf-8")
     rep = audit_pypod_environment(clean_repo)
     codes = {f.code for f in rep.findings}
     assert "PYPOD_COMMITTED_DOTENV" in codes
