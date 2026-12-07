@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pypod-scriptforge-autopilot"
+version = "1.0.0"
+description = "Zero-dependency BWI DevTools Suite: PyPod Guardian (manifest & env security auditor), ScriptForge AI (micro-CLI scaffold & quality gate), and AI-Marketing Autopilot (AST + README launch pack compiler)"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-COMMERCIAL.md", "NOTICE"]
+requires-python = ">=3.11"
+keywords = [
+  "devtools",
+  "python-packaging",
+  "pep-639",
+  "cli-scaffold",
+  "release-notes",
+  "ast",
+  "security-audit",
+  "mcp"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.scripts]
+pypod-scriptforge-autopilot = "pypod_scriptforge_autopilot.cli:main"
+pypod-scriptforge-autopilot-mcp = "pypod_scriptforge_autopilot.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/pypod-scriptforge-autopilot"
+Repository = "https://github.com/skupriienko/pypod-scriptforge-autopilot.git"
+Issues = "https://github.com/skupriienko/pypod-scriptforge-autopilot/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pypod_scriptforge_autopilot = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-v --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "S"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
