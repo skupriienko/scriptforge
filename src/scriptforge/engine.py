@@ -8,7 +8,7 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from pypod_scriptforge_autopilot.models import AuditFinding, AuditReport, LaunchPack, Severity
+from scriptforge.models import AuditFinding, AuditReport, LaunchPack, Severity
 
 _SKIP_DIRS = frozenset(
     {

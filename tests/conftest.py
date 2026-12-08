@@ -1,4 +1,4 @@
-"""Shared fixtures for pypod-scriptforge-autopilot test suite."""
+"""Shared fixtures for scriptforge test suite."""
 
 from __future__ import annotations
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pypod_scriptforge_autopilot.engine import compile_launch_pack, scaffold_micro_cli
+from scriptforge.engine import compile_launch_pack, scaffold_micro_cli
 
 
 def test_property_scaffold_accepts_valid_kebab_slugs(tmp_path: Path) -> None:

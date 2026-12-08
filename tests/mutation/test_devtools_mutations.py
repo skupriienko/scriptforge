@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pypod_scriptforge_autopilot.engine import audit_pypod_environment, gate_micro_cli
+from scriptforge.engine import audit_pypod_environment, gate_micro_cli
 
 
 def test_mutation_pep639_classifier_conflict_detected(clean_repo: Path) -> None:

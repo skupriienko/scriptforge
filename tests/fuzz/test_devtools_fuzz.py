@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from pypod_scriptforge_autopilot.engine import audit_pypod_environment, scaffold_micro_cli
-from pypod_scriptforge_autopilot.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
+from scriptforge.engine import audit_pypod_environment, scaffold_micro_cli
+from scriptforge.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
 
 
 def test_fuzz_invalid_slugs_and_missing_dirs(tmp_path: Path) -> None:

@@ -1,4 +1,4 @@
-"""Open-core license guard for pypod-scriptforge-autopilot."""
+"""Open-core license guard for scriptforge."""
 
 from __future__ import annotations
 

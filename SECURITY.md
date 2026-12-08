@@ -8,7 +8,7 @@
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/skupriienko/pypod-scriptforge-autopilot/security/advisories/new).
+Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/skupriienko/scriptforge/security/advisories/new).
 
 Do **not** open a public GitHub issue for security vulnerabilities.
 

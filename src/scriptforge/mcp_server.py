@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for pypod-scriptforge-autopilot."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for scriptforge."""
 
 from __future__ import annotations
 
@@ -7,14 +7,14 @@ import sys
 from pathlib import Path
 from typing import Any, TextIO
 
-from pypod_scriptforge_autopilot import __version__
-from pypod_scriptforge_autopilot.engine import (
+from scriptforge import __version__
+from scriptforge.engine import (
     audit_pypod_environment,
     compile_launch_pack,
     gate_micro_cli,
     scaffold_micro_cli,
 )
-from pypod_scriptforge_autopilot.license_guard import check_license
+from scriptforge.license_guard import check_license
 
 PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB guard
@@ -113,7 +113,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "pypod-scriptforge-autopilot", "version": __version__},
+                "serverInfo": {"name": "scriptforge", "version": __version__},
             },
         )
 
@@ -184,7 +184,7 @@ def serve_stdio(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
 
 
 def main() -> int:
-    """Entry point for pypod-scriptforge-autopilot-mcp."""
+    """Entry point for scriptforge-mcp."""
     return serve_stdio()
 
 

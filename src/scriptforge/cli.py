@@ -1,4 +1,4 @@
-"""Command-line interface for pypod-scriptforge-autopilot."""
+"""Command-line interface for scriptforge."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from pypod_scriptforge_autopilot import __version__
-from pypod_scriptforge_autopilot.engine import (
+from scriptforge import __version__
+from scriptforge.engine import (
     audit_pypod_environment,
     compile_launch_pack,
     gate_micro_cli,
@@ -18,7 +18,7 @@ from pypod_scriptforge_autopilot.engine import (
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="pypod-scriptforge-autopilot",
+        prog="scriptforge",
         description="BWI DevTools Suite: PyPod Guardian, ScriptForge AI, and AI-Marketing Autopilot",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -48,7 +48,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entry point for pypod-scriptforge-autopilot CLI."""
+    """Entry point for scriptforge CLI."""
     parser = _build_parser()
     args = parser.parse_args(argv)
 
@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.as_json:
             print(json.dumps(payload))
         else:
-            print(f"pypod-scriptforge-autopilot {__version__} OK")
+            print(f"scriptforge {__version__} OK")
         return 0
 
     if args.command == "audit-env":

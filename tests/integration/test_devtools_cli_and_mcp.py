@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from pypod_scriptforge_autopilot import cli
-from pypod_scriptforge_autopilot.mcp_server import PROTOCOL_VERSION, serve_stdio
+from scriptforge import cli
+from scriptforge.mcp_server import PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_all_subcommands(

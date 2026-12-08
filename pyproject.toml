@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pypod-scriptforge-autopilot"
-version = "1.0.0"
-description = "Zero-dependency BWI DevTools Suite: PyPod Guardian (manifest & env security auditor), ScriptForge AI (micro-CLI scaffold & quality gate), and AI-Marketing Autopilot (AST + README launch pack compiler)"
+name = "scriptforge"
+version = "1.0.1"
+description = "Catch leaked secrets, PEP 639 conflicts, and broken CLI packaging before release—zero-dependency manifest auditor, micro-CLI scaffolder, and AST-verified launch pack compiler."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -39,20 +39,20 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-pypod-scriptforge-autopilot = "pypod_scriptforge_autopilot.cli:main"
-pypod-scriptforge-autopilot-mcp = "pypod_scriptforge_autopilot.mcp_server:main"
+scriptforge = "scriptforge.cli:main"
+scriptforge-mcp = "scriptforge.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/pypod-scriptforge-autopilot"
+Repository = "https://github.com/skupriienko/scriptforge"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/pypod-scriptforge-autopilot/issues"
+Issues = "https://github.com/skupriienko/scriptforge/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-pypod_scriptforge_autopilot = ["py.typed"]
+scriptforge = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

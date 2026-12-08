@@ -6,13 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from pypod_scriptforge_autopilot.engine import (
+from scriptforge.engine import (
     audit_pypod_environment,
     compile_launch_pack,
     gate_micro_cli,
     scaffold_micro_cli,
 )
-from pypod_scriptforge_autopilot.license_guard import check_license
+from scriptforge.license_guard import check_license
 
 
 def test_pypod_clean_repo_passes_with_100_score(clean_repo: Path) -> None:

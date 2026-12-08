@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-from pypod_scriptforge_autopilot.engine import (
+from scriptforge.engine import (
     audit_pypod_environment,
     compile_launch_pack,
     gate_micro_cli,
     scaffold_micro_cli,
 )
-from pypod_scriptforge_autopilot.license_guard import LicenseStatus, check_license
-from pypod_scriptforge_autopilot.models import AuditFinding, AuditReport, LaunchPack, Severity
+from scriptforge.license_guard import LicenseStatus, check_license
+from scriptforge.models import AuditFinding, AuditReport, LaunchPack, Severity
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "AuditFinding",
