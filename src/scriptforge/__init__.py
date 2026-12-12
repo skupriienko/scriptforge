@@ -11,7 +11,7 @@ from scriptforge.engine import (
 from scriptforge.license_guard import LicenseStatus, check_license
 from scriptforge.models import AuditFinding, AuditReport, LaunchPack, Severity
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "AuditFinding",

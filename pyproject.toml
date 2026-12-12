@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=84.2.1"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "scriptforge"
-version = "1.0.1"
+version = "1.0.2"
 description = "Catch leaked secrets, PEP 639 conflicts, and broken CLI packaging before release—zero-dependency manifest auditor, micro-CLI scaffolder, and AST-verified launch pack compiler."
 readme = "README.md"
 authors = [

@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.2] - 2026-12-12
+
+### Changed
+- Standardized CI matrix, packaging floors, 5-tier smoke tests, and release hygiene.
+
 ## [1.0.1] - 2026-12-08
 
 - Renamed repository and package from `pypod-scriptforge-autopilot` (`pypod_scriptforge_autopilot`) to `scriptforge` (`scriptforge`), including CLI (`scriptforge`, `scriptforge-mcp`), `SKILL.md`, `SECURITY.md`, `NOTICE`, and tests.

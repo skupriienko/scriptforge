@@ -24,3 +24,7 @@ mutants/
 target/
 rust/target/
 .env
+
+*$py.class
+htmlcov/
+venv/
