@@ -27,8 +27,8 @@ def clean_repo(tmp_path: Path) -> Path:
     (repo / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
     (repo / "src" / "clean_cli" / "py.typed").write_text("", encoding="utf-8")
     (repo / "src" / "clean_cli" / "cli.py").write_text(
-        'import argparse\ndef run_check() -> bool:\n    return True\n'
-        'def main() -> int:\n    p = argparse.ArgumentParser()\n'
+        "import argparse\ndef run_check() -> bool:\n    return True\n"
+        "def main() -> int:\n    p = argparse.ArgumentParser()\n"
         '    sub = p.add_subparsers()\n    sub.add_parser("verify")\n    return 0\n',
         encoding="utf-8",
     )
